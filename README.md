@@ -42,7 +42,7 @@ A Python-based automated paper-trading bot built with `python-binance` and `pand
 
 &#x20;  ```bash
 
-&#x20;  git clone \[https://github.com/YOUR\_USERNAME/binance-paper-bot.git](https://github.com/YOUR\_USERNAME/binance-paper-bot.git)
+&#x20;  git clone \[https://github.com/prithvik28/binance-paper-bot.git](https://github.com/prithvik28/binance-paper-bot.git)
 
 &#x20;  cd binance-paper-bot
 
