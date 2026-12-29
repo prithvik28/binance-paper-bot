@@ -5,6 +5,8 @@ from datetime import datetime
 import pandas as pd
 from binance.client import Client
 from dotenv import load_dotenv
+import threading
+from flask import Flask
 
 load_dotenv()
 
@@ -131,6 +133,17 @@ def run_bot():
             print(f"[{datetime.now().strftime('%H:%M:%S')}] Error: {e}")
             time.sleep(60)
 
+app = Flask(__name__)
+
+@app.route("/")
+def health():
+    return "Bot is alive!", 200
+
+def start_web_server():
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
+
 
 if __name__ == "__main__":
+    threading.Thread(target=start_web_server, daemon=True).start()
     run_bot()
